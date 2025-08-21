@@ -4,6 +4,8 @@ const MainLayout = lazy(()=> import("../layout/MainLayout"))
 const Home = lazy(()=> import("../pages/home"))
 const Movie = lazy(()=> import("../pages/movie"))
 const MovieDetail = lazy(()=> import("../pages/movie-detail"))
+const Login = lazy(()=> import("../pages/login"))
+const Favorites = lazy(()=> import("../pages/favorites"))
 
 const AppRouters = () => {
   return useRoutes([
@@ -11,7 +13,9 @@ const AppRouters = () => {
       {index: true, element:<Home/>},
       {path:"movie", element:<Movie/>},
       {path:"movie/:id", element:<MovieDetail/>},
-    ]}
+      {path:"favorites", element:<Favorites/>},
+    ]},
+    {path: "/login", element: <Login/>}
   ])
 };
 

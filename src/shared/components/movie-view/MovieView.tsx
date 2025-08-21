@@ -1,9 +1,10 @@
 import { memo, type FC } from 'react';
 import { IMAGE_URL } from '../../const';
 import { useNavigate } from 'react-router-dom';
+import type { Movie } from '../../types/movie';
 
 interface Props {
-    data: any
+    data: Movie[]
 }
 
 const MovieView:FC<Props> = ({data}) => {
@@ -12,7 +13,7 @@ const MovieView:FC<Props> = ({data}) => {
     <div className="container mx-auto">
         <div className="grid lg:grid-cols-4 md:grid-cols-3 grid-cols-2 gap-3">
             {
-                data?.map((movie:any) => (
+                data?.map((movie: Movie) => (
                     <div key={movie.id} className=''>
                         <div onClick={()=> navigate(`/movie/${movie.id}`)}>
                             <img loading='lazy' src={`${IMAGE_URL}${movie.poster_path}`} alt={movie.title} />

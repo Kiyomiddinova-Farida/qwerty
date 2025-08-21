@@ -1,8 +1,176 @@
 @import "tailwindcss";
+@import "swiper/css";
+@import "swiper/css/navigation";
+@import "swiper/css/pagination";
+
+.login-page input::placeholder {
+  color: #868282b4 !important;
+  opacity: 1;
+}
+
+.login-page input:-ms-input-placeholder {
+  color: #868282b4 !important;
+}
+
+.login-page input::-ms-input-placeholder {
+  color: #868282b4 !important;
+}
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-laylo: red;
   --color-bg-py: blue;
+}
+
+
+.movie-swiper .swiper-button-next,
+.movie-swiper .swiper-button-prev {
+  color: #E50914;
+  width: 30px;
+  height: 30px;
+  top: 40%;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.movie-swiper .swiper-button-next:after,
+.movie-swiper .swiper-button-prev:after {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.movie-swiper .swiper-button-next:hover,
+.movie-swiper .swiper-button-prev:hover {
+  background: rgba(229, 9, 20, 0.8);
+  transform: scale(1.1);
+}
+
+.movie-swiper .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 1;
+}
+
+.movie-swiper .swiper-pagination-bullet-active {
+  background: #E50914;
+}
+
+.dark .movie-swiper .swiper-button-next,
+.dark .movie-swiper .swiper-button-prev {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.dark .movie-swiper .swiper-button-next:hover,
+.dark .movie-swiper .swiper-button-prev:hover {
+  background: rgba(229, 9, 20, 0.8);
+}
+
+@media (max-width: 768px) {
+
+  .movie-swiper .swiper-button-next,
+  .movie-swiper .swiper-button-prev {
+    display: none;
+  }
+}
+
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+
+.line-clamp-1 {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+
+.fade-in {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.scale-hover {
+  transition: transform 0.2s ease;
+}
+
+.scale-hover:hover {
+  transform: scale(1.05);
+}
+
+.movie-card {
+  transition: all 0.3s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.btn-primary {
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+  transition: all 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
